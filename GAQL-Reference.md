@@ -64,12 +64,13 @@ LIMIT 100
 ## Competitor Analysis (Auction Insights)
 
 ```sql
-SELECT auction_insights.display_url,
-       metrics.search_impression_share,
-       metrics.search_overlap_rate,
-       metrics.search_outranking_share
-FROM auction_insights
+SELECT segments.auction_insight_domain,
+       metrics.auction_insight_search_impression_share,
+       metrics.auction_insight_search_overlap_rate,
+       metrics.auction_insight_search_outranking_share
+FROM campaign
 WHERE segments.date DURING LAST_30_DAYS
+ORDER BY metrics.auction_insight_search_impression_share DESC
 ```
 
 ## Date Predicates
@@ -93,7 +94,7 @@ WHERE segments.date DURING LAST_30_DAYS
 | `keyword_view` | Keyword performance |
 | `search_term_view` | Actual search queries |
 | `shopping_performance_view` | Shopping product data |
-| `auction_insights` | Competitor metrics |
+| `campaign` with `segments.auction_insight_domain` | Competitor metrics (Google must approve your developer token) |
 
 ## Currency Note
 
